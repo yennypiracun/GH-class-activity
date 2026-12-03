@@ -5,13 +5,73 @@
 #
 # This file contains the code for Player 2 in a Tic-Tac-Toe game. It is intentionally not simplified or generalized to
 # attempt to avoid merge conflicts between the partners
-import random
-
 def getValue( board, position ):
     """
     Returns the value at the given position on the board, from the simple 1-9 index.
     """
     return board[ (position - 1) // 3 ][ (position - 1) % 3 ]
+
+def findWinningMove( board, mark ):
+    """
+    Returns the open position that completes a row, column, or diagonal for mark.
+    """
+    if ( getValue( board, 1 ) == mark and getValue( board, 2 ) == mark and getValue( board, 3 ) == " " ):
+        return 3
+    if ( getValue( board, 1 ) == mark and getValue( board, 3 ) == mark and getValue( board, 2 ) == " " ):
+        return 2
+    if ( getValue( board, 2 ) == mark and getValue( board, 3 ) == mark and getValue( board, 1 ) == " " ):
+        return 1
+
+    if ( getValue( board, 4 ) == mark and getValue( board, 5 ) == mark and getValue( board, 6 ) == " " ):
+        return 6
+    if ( getValue( board, 4 ) == mark and getValue( board, 6 ) == mark and getValue( board, 5 ) == " " ):
+        return 5
+    if ( getValue( board, 5 ) == mark and getValue( board, 6 ) == mark and getValue( board, 4 ) == " " ):
+        return 4
+
+    if ( getValue( board, 7 ) == mark and getValue( board, 8 ) == mark and getValue( board, 9 ) == " " ):
+        return 9
+    if ( getValue( board, 7 ) == mark and getValue( board, 9 ) == mark and getValue( board, 8 ) == " " ):
+        return 8
+    if ( getValue( board, 8 ) == mark and getValue( board, 9 ) == mark and getValue( board, 7 ) == " " ):
+        return 7
+
+    if ( getValue( board, 1 ) == mark and getValue( board, 4 ) == mark and getValue( board, 7 ) == " " ):
+        return 7
+    if ( getValue( board, 1 ) == mark and getValue( board, 7 ) == mark and getValue( board, 4 ) == " " ):
+        return 4
+    if ( getValue( board, 4 ) == mark and getValue( board, 7 ) == mark and getValue( board, 1 ) == " " ):
+        return 1
+
+    if ( getValue( board, 2 ) == mark and getValue( board, 5 ) == mark and getValue( board, 8 ) == " " ):
+        return 8
+    if ( getValue( board, 2 ) == mark and getValue( board, 8 ) == mark and getValue( board, 5 ) == " " ):
+        return 5
+    if ( getValue( board, 5 ) == mark and getValue( board, 8 ) == mark and getValue( board, 2 ) == " " ):
+        return 2
+
+    if ( getValue( board, 3 ) == mark and getValue( board, 6 ) == mark and getValue( board, 9 ) == " " ):
+        return 9
+    if ( getValue( board, 3 ) == mark and getValue( board, 9 ) == mark and getValue( board, 6 ) == " " ):
+        return 6
+    if ( getValue( board, 6 ) == mark and getValue( board, 9 ) == mark and getValue( board, 3 ) == " " ):
+        return 3
+
+    if ( getValue( board, 1 ) == mark and getValue( board, 5 ) == mark and getValue( board, 9 ) == " " ):
+        return 9
+    if ( getValue( board, 1 ) == mark and getValue( board, 9 ) == mark and getValue( board, 5 ) == " " ):
+        return 5
+    if ( getValue( board, 5 ) == mark and getValue( board, 9 ) == mark and getValue( board, 1 ) == " " ):
+        return 1
+
+    if ( getValue( board, 3 ) == mark and getValue( board, 5 ) == mark and getValue( board, 7 ) == " " ):
+        return 7
+    if ( getValue( board, 3 ) == mark and getValue( board, 7 ) == mark and getValue( board, 5 ) == " " ):
+        return 5
+    if ( getValue( board, 5 ) == mark and getValue( board, 7 ) == mark and getValue( board, 3 ) == " " ):
+        return 3
+
+    return None
 
 def getMove(board):
     """
@@ -34,8 +94,28 @@ def getMove(board):
     integer: The index of the next move between 1 and 9.
     """
     
-    # Example of checking for a win in the top row.
-    if ( getValue( board, 1 ) == "O" and getValue( board, 2 ) == "O" and getValue( board, 3 ) == " " ):
-        return 3
+    winningMove = findWinningMove( board, "O" )
+    if ( winningMove is not None ):
+        return winningMove
 
-    return random.randint(1, 9) # This is a placeholder. Replace this line with your code.
+    blockingMove = findWinningMove( board, "X" )
+    if ( blockingMove is not None ):
+        return blockingMove
+
+    if ( getValue( board, 5 ) == " " ):
+        return 5
+
+    if ( getValue( board, 1 ) == " " ):
+        return 1
+    if ( getValue( board, 3 ) == " " ):
+        return 3
+    if ( getValue( board, 7 ) == " " ):
+        return 7
+    if ( getValue( board, 9 ) == " " ):
+        return 9
+
+    for position in range( 1, 10 ):
+        if ( getValue( board, position ) == " " ):
+            return position
+
+    return None
